@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>오노(동성) 공식 후원 캠페인</title>
-  <meta property="og:title" content="오노(동성) 공식 후원 캠페인" />
-  <meta property="og:description" content="당신의 작은 의리가 오노(동성)의 오늘을 바꿉니다. 지금 바로 참여하세요!" />
+  <title>오노(동성) 어린 시절 추억 프로젝트</title>
+  <meta property="og:title" content="오노(동성) 어린 시절 추억 프로젝트" />
+  <meta property="og:description" content="어린 시절의 소중한 추억을 보내기 위해 여러분의 따뜻한 후원이 필요합니다." />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif; }
     body {
@@ -41,15 +41,15 @@
       letter-spacing: 0.5px;
     }
     h1 {
-      font-size: 24px;
-      line-height: 1.35;
+      font-size: 23px;
+      line-height: 1.38;
       margin-bottom: 10px;
       color: #2c180c;
     }
     .subtitle {
       font-size: 14px;
       color: #7a5c47;
-      line-height: 1.5;
+      line-height: 1.55;
       margin-bottom: 22px;
     }
     .options {
@@ -76,7 +76,7 @@
     }
     .option-name { font-weight: 700; font-size: 15px; color: #3b2618; }
     .option-desc { font-size: 12px; color: #8c6d56; margin-top: 2px; }
-    .option-price { font-weight: 800; font-size: 15px; color: #5c3a21; white-space: nowrap; }
+    .option-price { font-weight: 800; font-size: 15px; color: #5c3a21; white-space: nowrap; margin-left: 8px; }
 
     .btn-group {
       display: flex;
@@ -126,6 +126,7 @@
       font-size: 14px;
       color: #7a5c47;
       margin-bottom: 20px;
+      line-height: 1.5;
     }
     .receipt {
       background: #faf5ef;
@@ -157,246 +158,4 @@
       right: 14px;
       bottom: 14px;
       border: 3px solid #c94a38;
-      color: #c94a38;
-      font-size: 12px;
-      font-weight: 900;
-      padding: 4px 8px;
-      border-radius: 8px;
-      transform: rotate(-12deg);
-      opacity: 0.85;
-    }
-    .btn-secondary {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #c8ad93;
-      border-radius: 14px;
-      background: #fff;
-      color: #4a2c18;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .toast {
-      position: fixed;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #2c180c;
-      color: #fff;
-      padding: 12px 20px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 999;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    canvas#confetti {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 10;
-    }
-  </style>
-</head>
-<body>
-  <canvas id="confetti"></canvas>
-
-  <div class="card">
-    <!-- 메인 화면 -->
-    <div id="mainView">
-      <div class="badge">☕ 공식 의리 캠페인</div>
-      <h1>오노(동성) 에게<br>후원하세요!</h1>
-      <p class="subtitle">
-        지친 하루를 보내는 오노(동성)에게 따뜻한 관심과 의리를 전해주세요.
-        후원금은 100% 오노의 행복한 미소를 위해 사용됩니다.
-      </p>
-
-      <div class="options" id="optionList">
-        <div class="option active" data-name="아이스 아메리카노 1잔" data-price="4,500원">
-          <div>
-            <div class="option-name">☕ 아이스 아메리카노</div>
-            <div class="option-desc">기본 중의 기본, 카페인 수혈</div>
-          </div>
-          <div class="option-price">4,500원</div>
-        </div>
-        <div class="option" data-name="든든한 국밥 한 그릇" data-price="10,000원">
-          <div>
-            <div class="option-name">🍲 든든한 국밥 한 그릇</div>
-            <div class="option-desc">오노의 영혼을 채우는 한 끼</div>
-          </div>
-          <div class="option-price">10,000원</div>
-        </div>
-        <div class="option" data-name="바삭한 치킨 세트" data-price="25,000원">
-          <div>
-            <div class="option-name">🍗 바삭한 치킨 세트</div>
-            <div class="option-desc">오늘 저녁은 이걸로 종결</div>
-          </div>
-          <div class="option-price">25,000원</div>
-        </div>
-        <div class="option" data-name="평생 VVIP 의리권" data-price="100,000원">
-          <div>
-            <div class="option-name">👑 평생 VVIP 의리권</div>
-            <div class="option-desc">오노의 영원한 은인으로 등극</div>
-          </div>
-          <div class="option-price">100,000원</div>
-        </div>
-      </div>
-
-      <div class="btn-group">
-        <button class="btn-primary" id="donateBtn">지금 바로 후원하기</button>
-        <button class="btn-escape" id="escapeBtn">안 할래요</button>
-      </div>
-    </div>
-
-    <!-- 반전 화면 -->
-    <div id="revealView" class="hidden">
-      <div class="reveal-title">🎉 속았지!! 🎉</div>
-      <p class="reveal-sub">실제 결제는 안 되니까 안심하세요!<br>대신 마음만은 꼭 기억해 둘게요 😉</p>
-
-      <div class="receipt">
-        <div class="receipt-header">🧾 우정 후원 영수증</div>
-        <div class="receipt-row"><span>수혜자</span><strong>오노(동성)</strong></div>
-        <div class="receipt-row"><span>선택 코스</span><strong id="receiptItem">아이스 아메리카노 1잔</strong></div>
-        <div class="receipt-row"><span>후원 금액</span><strong id="receiptPrice">4,500원</strong></div>
-        <div class="receipt-row"><span>결제 수단</span><strong>찐친 의리 페이</strong></div>
-        <div class="stamp">의리 100%<br>승인완료</div>
-      </div>
-
-      <div class="btn-group">
-        <button class="btn-primary" id="copyBtn">🔗 장난 링크 복사하기</button>
-        <button class="btn-secondary" id="resetBtn">다시 선택하기</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast">링크가 복사되었습니다! 친구에게 보내보세요 😆</div>
-
-  <script>
-    const options = document.querySelectorAll('.option');
-    let selectedName = '아이스 아메리카노 1잔';
-    let selectedPrice = '4,500원';
-
-    options.forEach(opt => {
-      opt.addEventListener('click', () => {
-        options.forEach(o => o.classList.remove('active'));
-        opt.classList.add('active');
-        selectedName = opt.dataset.name;
-        selectedPrice = opt.dataset.price;
-      });
-    });
-
-    // 도망가는 버튼
-    const escapeBtn = document.getElementById('escapeBtn');
-    const escapeTexts = [
-      '정말 안 할 거예요? 😢',
-      '에이~ 의리가 있지!',
-      '한 번만 눌러줘요 ☕',
-      '도망갈 수 없지롱 😜',
-      '후원 버튼은 바로 위!'
-    ];
-    let escapeCount = 0;
-
-    function moveEscapeBtn(e) {
-      e.preventDefault();
-      const x = (Math.random() - 0.5) * 160;
-      const y = (Math.random() - 0.5) * 90;
-      escapeBtn.style.transform = `translate(${x}px, ${y}px)`;
-      escapeBtn.textContent = escapeTexts[escapeCount % escapeTexts.length];
-      escapeCount++;
-    }
-    escapeBtn.addEventListener('mouseover', moveEscapeBtn);
-    escapeBtn.addEventListener('touchstart', moveEscapeBtn, { passive: false });
-    escapeBtn.addEventListener('click', moveEscapeBtn);
-
-    // 반전 화면 전환
-    const mainView = document.getElementById('mainView');
-    const revealView = document.getElementById('revealView');
-    const receiptItem = document.getElementById('receiptItem');
-    const receiptPrice = document.getElementById('receiptPrice');
-
-    document.getElementById('donateBtn').addEventListener('click', () => {
-      receiptItem.textContent = selectedName;
-      receiptPrice.textContent = selectedPrice;
-      mainView.classList.add('hidden');
-      revealView.classList.remove('hidden');
-      startConfetti();
-    });
-
-    document.getElementById('resetBtn').addEventListener('click', () => {
-      revealView.classList.add('hidden');
-      mainView.classList.remove('hidden');
-      escapeBtn.style.transform = 'translate(0, 0)';
-      escapeBtn.textContent = '안 할래요';
-    });
-
-    // 링크 복사
-    const toast = document.getElementById('toast');
-    document.getElementById('copyBtn').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-      } catch (err) {
-        const temp = document.createElement('input');
-        temp.value = window.location.href;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-      }
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2200);
-    });
-
-    // 꽃가루 애니메이션
-    const canvas = document.getElementById('confetti');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    function startConfetti() {
-      const colors = ['#d97706', '#92400e', '#f59e0b', '#ef4444', '#10b981', '#3b82f6'];
-      particles = Array.from({ length: 90 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * -canvas.height * 0.5,
-        w: Math.random() * 9 + 5,
-        h: Math.random() * 6 + 4,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        vx: (Math.random() - 0.5) * 4,
-        vy: Math.random() * 4 + 3,
-        rot: Math.random() * 360,
-        vRot: (Math.random() - 0.5) * 10
-      }));
-      animateConfetti();
-    }
-
-    function animateConfetti() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += p.vRot;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate((p.rot * Math.PI) / 180);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.restore();
-      });
-      particles = particles.filter(p => p.y < canvas.height + 20);
-      if (particles.length > 0) requestAnimationFrame(animateConfetti);
-    }
-  </script>
-</body>
-</html>
+      color: #c94a
